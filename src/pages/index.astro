@@ -22,7 +22,12 @@ function _wordColor(highlighted: boolean) {
 let contacts = [
   {href: "https://instagram.com/aspizu_", label: "Instagram", Icon: Instagram},
   {href: "https://x.com/aspizu_", label: "X (Twitter)", Icon: X},
-  {href: "mailto:hi@aspiz.uk", label: "Email hi@aspiz.uk", Icon: Mail},
+  {href: "https://github.com/aspizu", label: "GitHub", Icon: GitHub},
+  {
+    href: "mailto:aspizu@protonmail.com",
+    label: "Email aspizu@protonmail.com",
+    Icon: ProtonMail,
+  },
 ]
 
 let wordIndex = 0
@@ -39,8 +44,9 @@ let entrance = [
   "focus-visible:animate-none",
 ]
 
-import Mail from "@lucide/astro/icons/mail"
+import GitHub from "astro-simple-icons/icons/github"
 import Instagram from "astro-simple-icons/icons/instagram"
+import ProtonMail from "astro-simple-icons/icons/protonmail"
 import X from "astro-simple-icons/icons/x"
 import {cn} from "cn"
 
@@ -78,7 +84,7 @@ import Layout from "../layouts/Layout.astro"
         "text-neutral-800",
         "*:rounded-sm",
         "*:bg-neutral-200",
-        "*:p-1.5",
+        "*:p-1",
         "*:transition-colors",
         "*:hover:bg-neutral-300",
       )}

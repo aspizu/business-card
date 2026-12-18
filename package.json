@@ -21,7 +21,6 @@
   },
   "dependencies": {
     "@fontsource/departure-mono": "^5.2.2",
-    "@lucide/astro": "^1.94.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "astro-simple-icons": "^16.41.0",
