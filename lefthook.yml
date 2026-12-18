@@ -1,0 +1,13 @@
+pre-commit:
+  jobs:
+    - name: oxfmt
+      glob: "*.{ts,astro,json,yml,yaml,css}"
+      run: pnpm run format --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    - name: oxlint
+      glob: "*.{ts,astro}"
+      run: pnpm run lint --no-error-on-unmatched-pattern {staged_files}
+pre-push:
+  jobs:
+    - name: typecheck
+      run: pnpm run typecheck

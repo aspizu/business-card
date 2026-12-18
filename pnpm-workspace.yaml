@@ -1,0 +1,6 @@
+minimumReleaseAge: 1440
+allowBuilds:
+  "@aspizu/factory@https://codeload.github.com/aspizu/factory/tar.gz/c21315d738b54acb428d644993f1e70c7020dbe3": true
+  esbuild: true
+  lefthook: true
+  sharp: true
