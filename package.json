@@ -26,7 +26,7 @@
     "tw-animate-css": "^1.5.0"
   },
   "devDependencies": {
-    "@aspizu/factory": "github:aspizu/factory#c21315d738b54acb428d644993f1e70c7020dbe3",
+    "@aspizu/factory": "github:aspizu/factory#7efd3de18be7fdc47e557c89208e7a5e825ec29d",
     "@astrojs/check": "^0.9.12",
     "@astrojs/compiler-rs": "^0.5.3",
     "lefthook": "^2.3.3",

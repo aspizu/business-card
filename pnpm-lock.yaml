@@ -199,8 +199,8 @@ importers:
         version: 1.5.0
     devDependencies:
       '@aspizu/factory':
-        specifier: github:aspizu/factory#c21315d738b54acb428d644993f1e70c7020dbe3
-        version: https://codeload.github.com/aspizu/factory/tar.gz/c21315d738b54acb428d644993f1e70c7020dbe3(@astrojs/compiler-rs@0.5.3)(oxlint-tsgolint@7.0.2009)(oxlint@1.98.0(oxlint-tsgolint@7.0.2009))
+        specifier: github:aspizu/factory#7efd3de18be7fdc47e557c89208e7a5e825ec29d
+        version: https://codeload.github.com/aspizu/factory/tar.gz/7efd3de18be7fdc47e557c89208e7a5e825ec29d(oxfmt@0.80.0(@astrojs/compiler-rs@0.5.3))(oxlint-tsgolint@7.0.2009)(oxlint@1.98.0(oxlint-tsgolint@7.0.2009))
       '@astrojs/check':
         specifier: ^0.9.12
         version: 0.9.12(prettier@3.10.3)(typescript@6.0.3)
@@ -225,12 +225,16 @@ importers:
 
 packages:
 
-  '@aspizu/factory@https://codeload.github.com/aspizu/factory/tar.gz/c21315d738b54acb428d644993f1e70c7020dbe3':
-    resolution: {gitHosted: true, integrity: sha512-St5NEzZKRWgITHLynj4tJ0CFVmMEkiMarlK3AfEz+lJltjRUNWdCB8blU9TjIHaoVkip/RiDxwD6IbJLxxvQDQ==, tarball: https://codeload.github.com/aspizu/factory/tar.gz/c21315d738b54acb428d644993f1e70c7020dbe3}
+  '@aspizu/factory@https://codeload.github.com/aspizu/factory/tar.gz/7efd3de18be7fdc47e557c89208e7a5e825ec29d':
+    resolution: {gitHosted: true, integrity: sha512-1bdU6dX9Xk+r4+wGvvTsVrkWoIg2245XHrDvaJOvGzJOfKxiUmvpVuyauPGjaU8q3FyMdoOx6b6nHe6JTz1kYw==, tarball: https://codeload.github.com/aspizu/factory/tar.gz/7efd3de18be7fdc47e557c89208e7a5e825ec29d}
     version: 1.0.0
     peerDependencies:
+      oxfmt: ^0.80.0
       oxlint: ^1.95.0
       oxlint-tsgolint: ^7.0.2009
+    peerDependenciesMeta:
+      oxfmt:
+        optional: true
 
   '@astrojs/astro2tsx@0.1.6':
     resolution: {integrity: sha512-dbGUIf6YyX7Rba7pdspLMfixXGz0+0jlcs490FJjeupJHKjACC4kFBpPPSBAUbpCNVuZomr9u1/4F0vNCrHmZQ==}
@@ -2530,7 +2534,7 @@ packages:
 
 snapshots:
 
-  '@aspizu/factory@https://codeload.github.com/aspizu/factory/tar.gz/c21315d738b54acb428d644993f1e70c7020dbe3(@astrojs/compiler-rs@0.5.3)(oxlint-tsgolint@7.0.2009)(oxlint@1.98.0(oxlint-tsgolint@7.0.2009))':
+  '@aspizu/factory@https://codeload.github.com/aspizu/factory/tar.gz/7efd3de18be7fdc47e557c89208e7a5e825ec29d(oxfmt@0.80.0(@astrojs/compiler-rs@0.5.3))(oxlint-tsgolint@7.0.2009)(oxlint@1.98.0(oxlint-tsgolint@7.0.2009))':
     dependencies:
       '@nkzw/oxlint-config': 4.1.0(oxlint@1.98.0(oxlint-tsgolint@7.0.2009))
       '@oxlint/plugins': 1.98.0
@@ -2539,10 +2543,8 @@ snapshots:
     optionalDependencies:
       oxfmt: 0.80.0(@astrojs/compiler-rs@0.5.3)
     transitivePeerDependencies:
-      - '@astrojs/compiler-rs'
       - eslint
       - eslint-plugin-perfectionist
-      - svelte
       - tsrs
       - vite-plus
 
