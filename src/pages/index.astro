@@ -3,14 +3,14 @@ let lines = [
   "Hi, I am",
   "**aspizu**->fake internet name",
   "**Priyanshu**->true name",
-  "My pronouns are **he/him**.",
+  "My pronouns are **he/him.**",
   "I'm **20** years old.",
-  "I'm a **software engineer** and college **drop-out**.",
+  "I'm a **software engineer** and college **drop-out.**",
   "I made a **programming language** with **600+ stars** on GitHub that won a **national-level hackathon** and reached the HN frontpage.",
   "I also make **music** sometimes.",
-  "Talk to me about **compilers, demoscene and neography**.",
-  "Currently, I'm working on **evals for code aesthetics**.",
-  "I previously worked at an open-source company, I'm **looking for roles now**.",
+  "Talk to me about **compilers, demoscene and neography.**",
+  "Currently, I'm working on **evals for code aesthetics.**",
+  "I previously worked at an open-source company, I'm **looking for roles now.**",
 ]
 
 function _wordColor(highlighted: boolean) {
@@ -25,8 +25,9 @@ let contacts = [
   {href: "mailto:hi@aspiz.uk", label: "Email hi@aspiz.uk", Icon: Mail},
 ]
 
+let wordIndex = 0
 let entrance =
-  "motion-safe:animate-in fade-in slide-in-from-bottom-2.5 animation-duration-360 animation-delay-[calc(var(--index)*45ms)] fill-mode-backwards ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:animate-none"
+  "motion-safe:animate-in fade-in blur-in-5 zoom-in-85 slide-in-from-left-3 animation-duration-360 animation-delay-[calc(var(--index)*18ms)] fill-mode-backwards ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:animate-none"
 
 import Mail from "@lucide/astro/icons/mail"
 import Instagram from "astro-simple-icons/icons/instagram"
@@ -37,14 +38,17 @@ import Layout from "../layouts/Layout.astro"
 
 <Layout>
   <div class="p-4 font-mono text-xl leading-relaxed">
-    {lines.map((line, index) => (
-      <p class={entrance} style={{"--index": index}}>
+    {lines.map((line) => (
+      <p>
         {line.split("**").map((part, i) => {
           let highlighted = i % 2 === 1
           let Tag: "strong" | "span" = highlighted ? "strong" : "span"
           return part.split(/(\s+|->)/).map((word) =>
             word.trim() ? (
-              <Tag class="font-normal" style={{color: _wordColor(highlighted)}}>
+              <Tag
+                class:list={["inline-block font-normal", entrance]}
+                style={{color: _wordColor(highlighted), "--index": wordIndex++}}
+              >
                 {word}
               </Tag>
             ) : (
@@ -60,7 +64,7 @@ import Layout from "../layouts/Layout.astro"
           href={href}
           aria-label={label}
           class={entrance}
-          style={{"--index": lines.length + index}}
+          style={{"--index": wordIndex + index * 3}}
         >
           <Icon aria-hidden="true" />
         </a>
