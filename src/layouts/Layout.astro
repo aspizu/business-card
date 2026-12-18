@@ -1,4 +1,6 @@
 ---
+import {cn} from "cn"
+
 import "../styles/global.css"
 ---
 
@@ -9,7 +11,7 @@ import "../styles/global.css"
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>aspizu's business card</title>
   </head>
-  <body class="bg-black text-white">
+  <body class={cn("bg-black", "text-white")}>
     <slot />
   </body>
 </html>

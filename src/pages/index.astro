@@ -26,18 +26,30 @@ let contacts = [
 ]
 
 let wordIndex = 0
-let entrance =
-  "motion-safe:animate-in fade-in blur-in-5 zoom-in-85 slide-in-from-left-3 animation-duration-360 animation-delay-[calc(var(--index)*18ms)] fill-mode-backwards ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:animate-none"
+let entrance = [
+  "motion-safe:animate-in",
+  "fade-in",
+  "blur-in-5",
+  "zoom-in-85",
+  "slide-in-from-left-3",
+  "animation-duration-360",
+  "animation-delay-[calc(var(--index)*18ms)]",
+  "fill-mode-backwards",
+  "ease-[cubic-bezier(0.22,1,0.36,1)]",
+  "focus-visible:animate-none",
+]
 
 import Mail from "@lucide/astro/icons/mail"
 import Instagram from "astro-simple-icons/icons/instagram"
 import X from "astro-simple-icons/icons/x"
+import {cn} from "cn"
 
 import Layout from "../layouts/Layout.astro"
 ---
 
 <Layout>
-  <div class="p-4 font-mono text-xl leading-relaxed">
+  <div class={cn("p-4", "font-mono", "text-xl", "leading-relaxed")}>
+    <img />
     {lines.map((line) => (
       <p>
         {line.split("**").map((part, i) => {
@@ -46,7 +58,7 @@ import Layout from "../layouts/Layout.astro"
           return part.split(/(\s+|->)/).map((word) =>
             word.trim() ? (
               <Tag
-                class:list={["inline-block font-normal", entrance]}
+                class={cn("inline-block", "font-normal", ...entrance)}
                 style={{color: _wordColor(highlighted), "--index": wordIndex++}}
               >
                 {word}
@@ -58,12 +70,24 @@ import Layout from "../layouts/Layout.astro"
         })}
       </p>
     ))}
-    <div class="mt-4 flex gap-3 text-neutral-800 *:rounded-sm *:bg-neutral-200 *:p-1.5 *:transition-colors *:hover:bg-neutral-300">
+    <div
+      class={cn(
+        "mt-4",
+        "flex",
+        "gap-3",
+        "text-neutral-800",
+        "*:rounded-sm",
+        "*:bg-neutral-200",
+        "*:p-1.5",
+        "*:transition-colors",
+        "*:hover:bg-neutral-300",
+      )}
+    >
       {contacts.map(({href, label, Icon}, index) => (
         <a
           href={href}
           aria-label={label}
-          class={entrance}
+          class={cn(...entrance)}
           style={{"--index": wordIndex + index * 3}}
         >
           <Icon aria-hidden="true" />
