@@ -48,14 +48,24 @@ import GitHub from "astro-simple-icons/icons/github"
 import Instagram from "astro-simple-icons/icons/instagram"
 import ProtonMail from "astro-simple-icons/icons/protonmail"
 import X from "astro-simple-icons/icons/x"
+import {Image} from "astro:assets"
 import {cn} from "cn"
 
+import portrait from "../assets/images/portrait.webp"
 import Layout from "../layouts/Layout.astro"
 ---
 
 <Layout>
-  <div class={cn("p-4", "font-mono", "text-xl", "leading-relaxed")}>
-    <img />
+  <div class={cn("p-4", "font-mono", "text-lg", "leading-relaxed", "text-pretty")}>
+    <Image
+      src={portrait}
+      alt="Portrait of Priyanshu"
+      width={110}
+      densities={[1, 2]}
+      priority
+      class={cn("mr-4", "rounded-sm", "float-left", ...entrance)}
+      style={{"--index": wordIndex++}}
+    />
     {lines.map((line) => (
       <p>
         {line.split("**").map((part, i) => {
