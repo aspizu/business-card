@@ -1,2 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource/departure-mono";
+
+@theme {
+  --font-mono: "Departure Mono", monospace;
+}
