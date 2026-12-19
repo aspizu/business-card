@@ -2,6 +2,9 @@
   "name": "business-card",
   "private": true,
   "type": "module",
+  "browserslist": [
+    "Chrome 80"
+  ],
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -36,6 +39,8 @@
     "oxfmt": "^0.80.0",
     "oxlint": "^1.98.0",
     "oxlint-tsgolint": "^7.0.2009",
+    "postcss": "^8.5.35",
+    "postcss-preset-env": "^11.6.3",
     "typescript": "^6.0.3"
   }
 }
